@@ -18,10 +18,6 @@ public class Trip {
     private LocalDate startDate;
     private LocalDate endDate;
 
-    public Trip(){
-
-    }
-
     public Trip(Long destinationId, String tripName,
                 String status, LocalDate startDate,
                 LocalDate endDate) {
