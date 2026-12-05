@@ -2,7 +2,6 @@ package com.nextstop.next_stop_api.controllers;
 
 import com.nextstop.next_stop_api.models.PackingList;
 import com.nextstop.next_stop_api.repositories.PackingListRepository;
-import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
