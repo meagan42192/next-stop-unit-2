@@ -1,9 +1,11 @@
 package com.nextstop.next_stop_api.controllers;
 
+import com.nextstop.next_stop_api.dto.PackingItemDTO;
 import com.nextstop.next_stop_api.models.PackingItem;
 import com.nextstop.next_stop_api.models.PackingList;
 import com.nextstop.next_stop_api.repositories.PackingItemRepository;
 import com.nextstop.next_stop_api.repositories.PackingListRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -49,16 +51,10 @@ public class PackingItemController {
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> addNewPackingItem(
-            @RequestBody PackingItem packingItemData) {
-
-        if (packingItemData.getPackingList() == null ||
-                packingItemData.getPackingList().getId() == null) {
-            return new ResponseEntity<>("Packing list ID is required",
-                    HttpStatus.BAD_REQUEST);
-        }
+            @Valid @RequestBody PackingItemDTO packingItemData) {
 
         PackingList packingList = packingListRepository
-                .findById(packingItemData.getPackingList().getId())
+                .findById(packingItemData.getPackingListId())
                 .orElse(null);
 
         if (packingList == null) {
@@ -82,7 +78,7 @@ public class PackingItemController {
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updatePackingItem(
             @PathVariable Long packingItemId,
-            @RequestBody PackingItem packingItemData)
+           @Valid @RequestBody PackingItemDTO packingItemData)
             throws NoResourceFoundException {
         PackingItem packingItem = packingItemRepository
                 .findById(packingItemId).orElse(null);
