@@ -1,9 +1,11 @@
 package com.nextstop.next_stop_api.controllers;
 
+import com.nextstop.next_stop_api.dto.TripPackingItemDTO;
 import com.nextstop.next_stop_api.models.Trip;
 import com.nextstop.next_stop_api.models.TripPackingItem;
 import com.nextstop.next_stop_api.repositories.TripPackingItemRepository;
 import com.nextstop.next_stop_api.repositories.TripRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -15,7 +17,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/trippackingitem")
+@RequestMapping("/api/trippackingitems")
 public class TripPackingItemController {
 
     @Autowired
@@ -51,14 +53,11 @@ public class TripPackingItemController {
     @PostMapping(value = "/add",
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewTripPackingItem(@RequestBody TripPackingItem tripPackingItemData) {
-
-        if (tripPackingItemData.getTrip() == null || tripPackingItemData.getTrip().getId() == null){
-            return new ResponseEntity<>("Trip ID is required", HttpStatus.BAD_REQUEST);
-        }
+    public ResponseEntity<?> addNewTripPackingItem(
+            @Valid @RequestBody TripPackingItemDTO tripPackingItemData) {
 
         Trip trip = tripRepository
-                .findById(tripPackingItemData.getTrip().getId())
+                .findById(tripPackingItemData.getTripId())
                 .orElse(null);
 
         if (trip == null){
@@ -80,18 +79,29 @@ public class TripPackingItemController {
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updateTripPackingItem(
             @PathVariable Long tripPackingItemId,
-            @RequestBody TripPackingItem tripPackingItemData)
+            @Valid @RequestBody TripPackingItemDTO tripPackingItemData)
             throws NoResourceFoundException {
+
         TripPackingItem tripPackingItem = tripPackingItemRepository
                 .findById(tripPackingItemId).orElse(null);
 
         if (tripPackingItem == null) {
-            String path = "/api/trippackingitems/update" + tripPackingItemId;
+            String path = "/api/trippackingitems/update/" + tripPackingItemId;
             throw new NoResourceFoundException(HttpMethod.PUT, path, path);
         } else {
+
+            Trip trip = tripRepository
+                    .findById(tripPackingItemData.getTripId())
+                            .orElse(null);
+            if (trip == null){
+                return new ResponseEntity<>("Trip not found",
+                        HttpStatus.NOT_FOUND);
+            }
+
             tripPackingItem.setName(tripPackingItemData.getName());
             tripPackingItem.setCategory(tripPackingItemData.getCategory());
             tripPackingItem.setPacked(tripPackingItemData.isPacked());
+            tripPackingItem.setTrip(trip);
 
             tripPackingItemRepository.save(tripPackingItem);
 

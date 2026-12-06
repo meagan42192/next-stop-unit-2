@@ -17,7 +17,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/packingitem")
+@RequestMapping("/api/packingitems")
 public class PackingItemController {
 
     @Autowired
@@ -40,7 +40,7 @@ public class PackingItemController {
                 .findById(packingItemId).orElse(null);
 
         if (packingItem == null){
-            String path = "/api/packingitem/details/" + packingItemId;
+            String path = "/api/packingitems/details/" + packingItemId;
             throw new NoResourceFoundException(HttpMethod.GET, path, path);
         } else {
             return new ResponseEntity<>(packingItem, HttpStatus.OK);
@@ -78,17 +78,29 @@ public class PackingItemController {
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updatePackingItem(
             @PathVariable Long packingItemId,
-           @Valid @RequestBody PackingItemDTO packingItemData)
+            @Valid @RequestBody PackingItemDTO packingItemData)
             throws NoResourceFoundException {
+
         PackingItem packingItem = packingItemRepository
                 .findById(packingItemId).orElse(null);
 
         if (packingItem == null) {
-            String path = "/api/packingitems/update" + packingItemId;
+            String path = "/api/packingitems/update/" + packingItemId;
             throw new NoResourceFoundException(HttpMethod.PUT, path, path);
         } else {
+
+            PackingList packingList = packingListRepository
+                    .findById(packingItemData.getPackingListId())
+                    .orElse(null);
+
+            if (packingList == null) {
+                return new ResponseEntity<>("Packing list not found",
+                        HttpStatus.NOT_FOUND);
+            }
+
             packingItem.setName(packingItemData.getName());
             packingItem.setCategory(packingItemData.getCategory());
+            packingItem.setPackingList(packingList);
 
             packingItemRepository.save(packingItem);
 

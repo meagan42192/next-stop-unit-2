@@ -15,7 +15,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/packinglist")
+@RequestMapping("/api/packinglists")
 public class PackingListController {
 
     @Autowired
@@ -66,7 +66,7 @@ public class PackingListController {
                 .findById(packingListId).orElse(null);
 
         if (packingList == null) {
-            String path = "/api/packinglists/update" + packingListId;
+            String path = "/api/packinglists/update/" + packingListId;
             throw new NoResourceFoundException(HttpMethod.PUT, path, path);
         } else {
             packingList.setName(packingListData.getName());

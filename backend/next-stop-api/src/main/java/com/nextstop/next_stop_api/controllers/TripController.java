@@ -1,7 +1,9 @@
 package com.nextstop.next_stop_api.controllers;
 
+import com.nextstop.next_stop_api.dto.TripDTO;
 import com.nextstop.next_stop_api.models.Trip;
 import com.nextstop.next_stop_api.repositories.TripRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -43,7 +45,8 @@ public class TripController {
     @PostMapping(value = "/add",
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewTrip(@RequestBody Trip tripData) {
+    public ResponseEntity<?> addNewTrip(
+            @Valid @RequestBody TripDTO tripData) {
 
         Trip trip = new Trip(
                 tripData.getDestinationId(),
@@ -63,7 +66,7 @@ public class TripController {
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updateTrip(
             @PathVariable Long tripId,
-            @RequestBody Trip tripData)
+            @Valid @RequestBody TripDTO tripData)
             throws NoResourceFoundException {
 
         Trip trip = tripRepository.findById(tripId).orElse(null);
