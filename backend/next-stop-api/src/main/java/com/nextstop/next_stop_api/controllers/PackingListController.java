@@ -1,7 +1,9 @@
 package com.nextstop.next_stop_api.controllers;
 
+import com.nextstop.next_stop_api.dto.PackingListDTO;
 import com.nextstop.next_stop_api.models.PackingList;
 import com.nextstop.next_stop_api.repositories.PackingListRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -44,7 +46,7 @@ public class PackingListController {
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> addNewPackingList(
-            @RequestBody PackingList packingListData){
+           @Valid @RequestBody PackingListDTO packingListData){
         PackingList packingList = new PackingList(
                 packingListData.getName()
         );
@@ -58,7 +60,7 @@ public class PackingListController {
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updatePackingList(
             @PathVariable Long packingListId,
-            @RequestBody PackingList packingListData)
+          @Valid @RequestBody PackingListDTO packingListData)
         throws NoResourceFoundException {
         PackingList packingList = packingListRepository
                 .findById(packingListId).orElse(null);
