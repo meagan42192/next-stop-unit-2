@@ -27,14 +27,14 @@ public class Destination {
     private String image6;
     private String image7;
     private String airline;
-    private String flightCost;
+    private double flightCost;
     private String hotelName;
     private double hotelCost;
 
     public Destination(){
     }
 
-    public Destination(String location, String country, double tripTotal, int lengthOfStayDays, String timeZone, String bestTimeToVisit, String about, String image, String image2, String image3, String image4, String image5, String image6, String image7, String airline, String flightCost, String hotelName, double hotelCost) {
+    public Destination(String location, String country, double tripTotal, int lengthOfStayDays, String timeZone, String bestTimeToVisit, String about, String image, String image2, String image3, String image4, String image5, String image6, String image7, String airline, double flightCost, String hotelName, double hotelCost) {
         this.location = location;
         this.country = country;
         this.tripTotal = tripTotal;
@@ -183,11 +183,11 @@ public class Destination {
         this.airline = airline;
     }
 
-    public String getFlightCost() {
+    public double getFlightCost() {
         return flightCost;
     }
 
-    public void setFlightCost(String flightCost) {
+    public void setFlightCost(double flightCost) {
         this.flightCost = flightCost;
     }
 
