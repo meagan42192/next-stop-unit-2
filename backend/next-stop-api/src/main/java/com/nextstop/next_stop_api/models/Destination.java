@@ -210,8 +210,7 @@ public class Destination {
     @Override
     public String toString() {
         return "Destination{" +
-                "id=" + id +
-                ", location='" + location + '\'' +
+                "location='" + location + '\'' +
                 ", country='" + country + '\'' +
                 ", tripTotal=" + tripTotal +
                 ", lengthOfStayDays=" + lengthOfStayDays +
