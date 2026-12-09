@@ -1,7 +1,9 @@
 package com.nextstop.next_stop_api.controllers;
 
 import com.nextstop.next_stop_api.dto.TripDTO;
+import com.nextstop.next_stop_api.models.Destination;
 import com.nextstop.next_stop_api.models.Trip;
+import com.nextstop.next_stop_api.repositories.DestinationRepository;
 import com.nextstop.next_stop_api.repositories.TripRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +22,9 @@ public class TripController {
 
     @Autowired
     TripRepository tripRepository;
+
+    @Autowired
+    DestinationRepository destinationRepository;
 
     @GetMapping("")
     public ResponseEntity<?> getAllTrips(){
@@ -48,8 +53,15 @@ public class TripController {
     public ResponseEntity<?> addNewTrip(
             @Valid @RequestBody TripDTO tripData) {
 
+        Destination destination = destinationRepository
+                .findById(tripData.getDestinationId()).orElse(null);
+
+        if (destination == null){
+            return new ResponseEntity<>("Destination not found", HttpStatus.NOT_FOUND);
+        }
+
         Trip trip = new Trip(
-                tripData.getDestinationId(),
+                destination,
                 tripData.getTripName(),
                 tripData.getStatus(),
                 tripData.getStartDate(),
@@ -75,7 +87,14 @@ public class TripController {
             String path = "/api/trips/update/" + tripId;
             throw new NoResourceFoundException(HttpMethod.PUT, path, "Trip not found");
         } else {
-            trip.setDestinationId(tripData.getDestinationId());
+            Destination destination = destinationRepository
+                    .findById(tripData.getDestinationId()).orElse(null);
+
+            if (destination == null){
+                return new ResponseEntity<>("Destination not found", HttpStatus.NOT_FOUND);
+            }
+
+            trip.setDestination(destination);
             trip.setTripName(tripData.getTripName());
             trip.setStatus(tripData.getStatus());
             trip.setStartDate(tripData.getStartDate());
