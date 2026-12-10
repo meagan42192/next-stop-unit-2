@@ -1,22 +1,35 @@
 import Header from "../layout/Header";
 import { Link, useParams } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
-import destinationData from "../../data/destinationData";
-import { useState } from "react";
+import { DataContext } from "../../context/DataContext.jsx";
+import { useState, useContext } from "react";
 import ErrorPage from "./ErrorPage";
 
 const DestinationDetailsPage = ({ setMyTrips }) => {
     // Alert Banner for when buttons are clicked
     const [showAlert, setShowAlert] = useState(false);
+    const { allDestinations, allExcursions, isLoading, destinationsError, excursionsError } = useContext(DataContext);
 
     // Get the destination ID from the URL
     const { id } = useParams();
 
     // Find the destination that matches the ID
-    const destination = destinationData.find(
+    const destination = allDestinations.find(
         (destination) => destination.id === Number(id)
     );
-    
+
+    if (isLoading) {
+        return <p>Loading destination...</p>;
+    }
+
+    if (destinationsError || excursionsError) {
+        return (
+            <ErrorPage>
+                <p>{destinationsError || excursionsError}</p>
+            </ErrorPage>
+        );
+    }
+
         if (!destination) {
         return <ErrorPage />;
     }
@@ -42,7 +55,11 @@ const DestinationDetailsPage = ({ setMyTrips }) => {
     setShowAlert(true);
 };
 
-    const excursionsList = destination.excursions.map((excursion) => {
+    const destinationExcursions = allExcursions.filter(
+        (excursion) => excursion.destination.id === Number(id)
+    );
+
+    const excursionsList = destinationExcursions.map((excursion) => {
         return (
             <div key={excursion.id}>
                 <h4>{excursion.title}</h4>
@@ -159,11 +176,11 @@ const DestinationDetailsPage = ({ setMyTrips }) => {
                         <h3>Flights</h3>
 
                         <p>
-                            {destination.flightDetails.airline}
+                            {destination.airline}
                         </p>
 
                         <p>
-                            ${destination.flightDetails.flightCost}
+                            ${destination.flightCost}
                         </p>
                     </div>
 
@@ -173,11 +190,11 @@ const DestinationDetailsPage = ({ setMyTrips }) => {
                         <h3>Hotels</h3>
 
                         <p>
-                            {destination.hotelDetails.hotelName}
+                            {destination.hotelName}
                         </p>
 
                         <p>
-                            ${destination.hotelDetails.hotelCost}
+                            ${destination.hotelCost}
                         </p>
                     </div>
 
