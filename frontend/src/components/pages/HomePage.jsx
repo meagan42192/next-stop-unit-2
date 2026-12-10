@@ -1,28 +1,31 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import destinationDetails from "../../data/destinationData";
+import { useState, useContext } from "react";
+import  { DataContext } from "../../context/DataContext.jsx";
 import DestinationCard from "../common/DestinationCard";
-import Card from '../common/Card';
 import Header from "../layout/Header";
 import { Link } from "react-router-dom";
 import ErrorPage from "./ErrorPage";
 
 const HomePage = () => {
     const [searchQuery, setSearchQuery] = useState('');
-    const filteredDestinations = destinationDetails.filter((destination) =>
+    const { allDestinations, isLoading, destinationsError } = useContext(DataContext);
+    const filteredDestinations = allDestinations.filter((destination) =>
         destination.location.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
-    const destinationHome = ({ isLoading, home = [], homeError }) => {
-        const navigate = useNavigate();
+        if (isLoading) {
+            return (
+                <p>Loading destinations...</p>
+            );
+        }
 
-        if (homeError) {
+        if (destinationsError) {
             return (
                 <ErrorPage>
-                    <p>{homeError}</p>
+                    <p>{destinationsError}</p>
                 </ErrorPage>
             );
-        } else {
+        }
+
             let homeJSX = filteredDestinations.map((destination) => {
                 return (
                     <Link
@@ -62,10 +65,6 @@ const HomePage = () => {
                 </main>
                 </>
             );
-        }
-    };
-
-    return destinationHome({});
 };
 
 export default HomePage;
