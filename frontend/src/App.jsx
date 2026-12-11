@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import Login from './components/pages/Login';
 import './App.css';
 import PackingList from './components/pages/PackingListPage';
@@ -12,7 +11,6 @@ import ErrorPage from './components/pages/ErrorPage';
 import TripDetailsPage from "./components/pages/TripDetailsPage.jsx";
 
 function App() {
-    const [myTrips, setMyTrips] = useState([]);
 
     return (
         <>
@@ -33,19 +31,13 @@ function App() {
                 <Route
                     path="/destination/:id"
                     element={
-                        <DestinationDetailsPage
-                            myTrips={myTrips}
-                            setMyTrips={setMyTrips}
-                        />
+                        <DestinationDetailsPage/>
                     }
                 />
                     <Route
                         path="/trips"
                         element={
-                            <MyTripsPage
-                                myTrips={myTrips}
-                                setMyTrips={setMyTrips}
-                            />
+                            <MyTripsPage/>
                         }
                     />
             </Routes>
