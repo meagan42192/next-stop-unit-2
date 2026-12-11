@@ -6,7 +6,8 @@ import Header from "../layout/Header";
 const MyTripsPage = () => {
 
     const [activeTab, setActiveTab] = useState("upcoming");
-    const { allTrips, allExcursions, isLoading, tripsError, excursionsError } = useContext(DataContext);
+    const [deleteError, setDeleteError] = useState('');
+    const { allTrips, allExcursions, isLoading, tripsError, excursionsError, fetchTrips } = useContext(DataContext);
 
 
     const upcomingTrips = allTrips.filter(
@@ -41,6 +42,25 @@ const MyTripsPage = () => {
         );
     }
 
+    const handleSingleDelete = async (id) => {
+        setDeleteError('');
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/trips/delete/${id}`,
+                {method: 'DELETE'}
+            );
+
+            if (!response.ok) {
+                throw new Error (`ERROR - Status ${response.status}`);
+            } else {
+                await fetchTrips();
+            }
+        } catch (error) {
+            setDeleteError(error.message);
+        }
+    };
+
     return (
         <>
             <Header />
@@ -54,6 +74,10 @@ const MyTripsPage = () => {
                 <h2>
                     View and manage your upcoming adventures
                 </h2>
+
+                {deleteError && (
+                    <p>{deleteError}</p>
+                )}
 
 
                 {/* Dashboard */}
@@ -173,11 +197,10 @@ const MyTripsPage = () => {
                                                 ${trip.destination.tripTotal}
                                             </span>
 
-                                            <button disabled
+                                            <button
                                                 onClick={() =>
                                                     handleSingleDelete(
-                                                        trip.id,
-                                                        trip.status
+                                                        trip.id
                                                     )
                                                 }
                                             >
@@ -257,11 +280,10 @@ const MyTripsPage = () => {
                                                 ${trip.destination.tripTotal}
                                             </span>
 
-                                            <button disabled
+                                            <button
                                                 onClick={() =>
                                                     handleSingleDelete(
-                                                        trip.id,
-                                                        trip.status
+                                                        trip.id
                                                     )
                                                 }
                                             >
@@ -332,11 +354,10 @@ const MyTripsPage = () => {
                                             <span>
                                                 ${trip.destination.tripTotal}
                                             </span>
-                                            <button disabled
+                                            <button
                                                 onClick={() =>
                                                     handleSingleDelete(
-                                                        trip.id,
-                                                        trip.status
+                                                        trip.id
                                                     )
                                                 }
                                             >
