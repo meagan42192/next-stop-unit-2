@@ -5,10 +5,11 @@ import { DataContext } from "../../context/DataContext.jsx";
 import { useState, useContext } from "react";
 import ErrorPage from "./ErrorPage";
 
-const DestinationDetailsPage = ({ setMyTrips }) => {
+const DestinationDetailsPage = () => {
     // Alert Banner for when buttons are clicked
     const [showAlert, setShowAlert] = useState(false);
-    const { allDestinations, allExcursions, isLoading, destinationsError, excursionsError } = useContext(DataContext);
+    const [addTripError, setAddTripError] = useState('');
+    const { allDestinations, allExcursions, isLoading, destinationsError, excursionsError, allTrips, fetchTrips } = useContext(DataContext);
 
     // Get the destination ID from the URL
     const { id } = useParams();
@@ -34,26 +35,46 @@ const DestinationDetailsPage = ({ setMyTrips }) => {
         return <ErrorPage />;
     }
 
-        const handleAddTrip = (status) => {
-        setMyTrips((currentTrips) => {
-                // Prevent duplicate my trips
-            const tripalreadyAdded = currentTrips.some(
-                (trip) => trip.id === destination.id && trip.status === status
+    const handleAddTrip = async (status) => {
+            setAddTripError('');
+            setShowAlert(false);
+
+            const tripAlreadyAdded = allTrips.some(
+                (trip) => trip.destination.id === destination.id &&
+                    trip.status.toLowerCase() === status
             );
 
-            if (tripalreadyAdded) {
-                return currentTrips;
+            if (tripAlreadyAdded) {
+                setAddTripError('This trip has already been added');
+                return;
             }
-            return [
-            ...currentTrips,
-            {
-                ...destination,
-                status: status
+
+            const newTrip = {
+                destinationId: destination.id,
+                tripName: destination.location,
+                status: status,
+                startDate: null,
+                endDate: null
+            };
+
+            try{
+                const response = await fetch('http://localhost:8080/api/trips/add', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(newTrip)
+                });
+                if (!response.ok){
+                    throw new Error(`Error - Status ${response.status}`);
+                } else {
+                    await fetchTrips();
+                    setShowAlert(true);
+                }
+            } catch (error) {
+                setAddTripError(error.message);
             }
-        ];
-    });
-    setShowAlert(true);
-};
+    };
 
     const destinationExcursions = allExcursions.filter(
         (excursion) => excursion.destination.id === Number(id)
@@ -213,6 +234,10 @@ const DestinationDetailsPage = ({ setMyTrips }) => {
                 </div>
 
                 {/*Button Banner*/}
+                {addTripError && (
+                    <p>{addTripError}</p>
+                )}
+
                 {showAlert && (
                     <div className="banner">
                         Trip successfully added!

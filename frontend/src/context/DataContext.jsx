@@ -8,6 +8,8 @@ export const DataContextProvider = ({ children }) => {
     const [destinationsError, setDestinationsError] = useState('');
     const [allExcursions, setAllExcursions] = useState([]);
     const [excursionsError, setExcursionsError] = useState('');
+    const [allTrips, setAllTrips] = useState([]);
+    const [tripsError, setTripsError] = useState('');
 
     const fetchDestinations = async () => {
         try {
@@ -43,9 +45,27 @@ export const DataContextProvider = ({ children }) => {
         }
     };
 
+    const fetchTrips = async () => {
+        try {
+            const response = await fetch('http://localhost:8080/api/trips');
+
+            if (!response.ok) {
+                throw new Error(`ERROR - Status ${response.status}`);
+            } else {
+                const data = await response.json();
+                setAllTrips(data);
+                setTripsError('');
+            }
+        } catch (error){
+            setTripsError(error.message);
+        }
+    };
+
+
     useEffect(() => {
         fetchDestinations();
         fetchExcursions();
+        fetchTrips()
     }, []);
 
     return (
@@ -57,7 +77,10 @@ export const DataContextProvider = ({ children }) => {
                 fetchDestinations,
                 allExcursions,
                 excursionsError,
-                fetchExcursions
+                fetchExcursions,
+                allTrips,
+                tripsError,
+                fetchTrips
             }}>
             {children}
         </DataContext.Provider>
