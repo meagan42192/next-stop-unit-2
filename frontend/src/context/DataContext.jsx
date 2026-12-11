@@ -4,6 +4,8 @@ export const DataContext = createContext();
 
 export const DataContextProvider = ({ children }) => {
     const [isLoading, setIsLoading] = useState(true);
+    const [tripsLoading, setTripsLoading] = useState(true);
+    const [excursionsLoading, setExcursionsLoading] = useState(true);
     const [allDestinations, setAllDestinations] = useState([]);
     const [destinationsError, setDestinationsError] = useState('');
     const [allExcursions, setAllExcursions] = useState([]);
@@ -42,6 +44,8 @@ export const DataContextProvider = ({ children }) => {
             }
         } catch (error){
             setExcursionsError(error.message);
+        } finally {
+            setExcursionsLoading(false);
         }
     };
 
@@ -58,8 +62,11 @@ export const DataContextProvider = ({ children }) => {
             }
         } catch (error){
             setTripsError(error.message);
+        } finally {
+            setTripsLoading(false);
         }
     };
+
 
 
     useEffect(() => {
@@ -71,7 +78,7 @@ export const DataContextProvider = ({ children }) => {
     return (
         <DataContext.Provider
             value={{
-                isLoading,
+                isLoading: isLoading || tripsLoading || excursionsLoading,
                 allDestinations,
                 destinationsError,
                 fetchDestinations,
