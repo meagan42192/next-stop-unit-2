@@ -9,6 +9,7 @@ import DestinationDetailsPage from './components/pages/DestinationDetailsPage';
 import MyTripsPage from './components/pages/MyTripsPage';
 import AboutPage from './components/pages/AboutPage';
 import ErrorPage from './components/pages/ErrorPage';
+import TripDetailsPage from "./components/pages/TripDetailsPage.jsx";
 
 function App() {
     const [myTrips, setMyTrips] = useState([]);
@@ -25,6 +26,8 @@ function App() {
                 <Route path="/about" element={<AboutPage />} />
 
                 <Route path="*" element={<ErrorPage />} />
+
+                <Route path="/trips/:id" element={<TripDetailsPage />} />
 
 
                 <Route

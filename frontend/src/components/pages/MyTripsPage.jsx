@@ -1,5 +1,6 @@
 import { useState, useContext } from "react";
 import { DataContext } from "../../context/DataContext.jsx";
+import { Link } from "react-router-dom";
 import ErrorPage from "./ErrorPage.jsx";
 import Header from "../layout/Header";
 
@@ -19,7 +20,7 @@ const MyTripsPage = () => {
     );
 
     const savedTrips = allTrips.filter(
-        (trip) => trip.statustoLowerCase() === "saved"
+        (trip) => trip.status.toLowerCase() === "saved"
     );
 
 
@@ -150,7 +151,11 @@ const MyTripsPage = () => {
                                     />
 
                                     <div className="trip-card-content">
-                                        <h2>{trip.tripName}</h2>
+                                        <h2>
+                                            <Link to={`/trips/${trip.id}`}>
+                                                {trip.tripName}
+                                            </Link>
+                                        </h2>
                                         <p>
                                             {trip.destination.lengthOfStayDays} Days
                                         </p>
@@ -231,7 +236,11 @@ const MyTripsPage = () => {
                                     />
                                     <div className="trip-card-content">
 
-                                        <h2>{trip.tripName}</h2>
+                                        <h2>
+                                            <Link to={`/trips/${trip.id}`}>
+                                                {trip.tripName}
+                                            </Link>
+                                        </h2>
 
                                         <p>
                                             {trip.destination.lengthOfStayDays} Days
@@ -313,7 +322,11 @@ const MyTripsPage = () => {
                                         alt={trip.destination.location}
                                     />
                                     <div className="trip-card-content">
-                                        <h2>{trip.tripName}</h2>
+                                        <h2>
+                                            <Link to={`/trips/${trip.id}`}>
+                                                {trip.tripName}
+                                            </Link>
+                                        </h2>
                                         <p>
                                             {trip.destination.lengthOfStayDays} Days
                                         </p>
