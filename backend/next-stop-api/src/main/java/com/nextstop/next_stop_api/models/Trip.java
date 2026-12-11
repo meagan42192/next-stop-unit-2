@@ -1,9 +1,7 @@
 package com.nextstop.next_stop_api.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
 import java.util.Objects;
 
@@ -13,19 +11,22 @@ public class Trip {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long destinationId;
     private String tripName;
     private String status;
     private LocalDate startDate;
     private LocalDate endDate;
 
+    @ManyToOne
+    @JoinColumn(name = "destination_id")
+    private Destination destination;
+
     public Trip() {
     }
 
-    public Trip(Long destinationId, String tripName,
+    public Trip(Destination destination, String tripName,
                 String status, LocalDate startDate,
                 LocalDate endDate) {
-        this.destinationId = destinationId;
+        this.destination = destination;
         this.tripName = tripName;
         this.status = status;
         this.startDate = startDate;
@@ -40,12 +41,12 @@ public class Trip {
         this.id = id;
     }
 
-    public Long getDestinationId() {
-        return destinationId;
+    public Destination getDestination() {
+        return destination;
     }
 
-    public void setDestinationId(Long destinationId) {
-        this.destinationId = destinationId;
+    public void setDestination(Destination destination) {
+        this.destination = destination;
     }
 
     public String getTripName() {

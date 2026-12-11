@@ -1,0 +1,165 @@
+import { useContext, useState, useEffect } from "react";
+import { DataContext } from "../../context/DataContext.jsx";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import ErrorPage from "./ErrorPage.jsx";
+import Header from "../layout/Header.jsx";
+
+const TripDetailsPage = () => {
+    const { allTrips, isLoading, tripsError, fetchTrips } = useContext(DataContext);
+    const navigate = useNavigate();
+    const [tripName, setTripName] = useState('');
+    const [status, setStatus] = useState('');
+    const [startDate, setstartDate] = useState('');
+    const [endDate, setendDate] = useState('');
+    const [updateError, setUpdateError] = useState('');
+    const { id } = useParams();
+    const trip = allTrips.find(
+        (trip) => trip.id === Number(id)
+    );
+
+    useEffect(() => {
+        if (trip) {
+            setTripName(trip.tripName);
+            setStatus(trip.status.toLowerCase());
+            setstartDate(trip.startDate || '');
+            setendDate(trip.endDate || '');
+        }
+        }, [trip]);
+
+    if (isLoading){
+        return <p>Loading trip...</p>
+    }
+
+    if (tripsError) {
+        return (
+            <ErrorPage>
+                <p>{tripsError}</p>
+            </ErrorPage>
+        );
+    }
+
+    if (!trip) {
+        return <ErrorPage />;
+    }
+
+    const handleUpdateTrip = async (e) => {
+        e.preventDefault();
+        setUpdateError('');
+
+        if (tripName.trim() === '') {
+            setUpdateError('Trip name is required.');
+            return;
+        }
+
+        if (startDate && endDate && endDate < startDate){
+            setUpdateError('End date cannot be before start date');
+            return;
+        }
+
+        const updatedTrip = {
+            destinationId: trip.destination.id,
+            tripName: tripName,
+            status: status,
+            startDate: startDate || null,
+            endDate: endDate || null
+        };
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/trips/update/${trip.id}`,
+                {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(updatedTrip)
+                }
+            );
+
+            if (!response.ok){
+                throw new Error(`ERROR - Status ${response.status}`);
+            } else {
+                await fetchTrips();
+                navigate('/trips');
+            }
+        } catch (error){
+            setUpdateError(error.message);
+        }
+    };
+
+    return (
+        <>
+            <Header />
+
+            <main className="trip-details-page">
+                <Link to="/trips">Back to My Trips</Link>
+
+                <h1>{trip.tripName}</h1>
+
+                <img
+                    className="trip-card-image"
+                    src={trip.destination.image}
+                    alt={trip.destination.location}
+                    />
+
+                <p>Destination: {trip.destination.location}</p>
+
+                <form onSubmit={handleUpdateTrip}>
+
+                    <div>
+                        <label htmlFor="tripName">Trip Name</label>
+                        <input
+                            id="tripName"
+                            type="text"
+                            value={tripName}
+                            onChange={(e) => setTripName(e.target.value)}
+                            />
+                    </div>
+
+                    <div>
+                        <label htmlFor="status">Trip Status</label>
+                        <select
+                            id="status"
+                            value={status}
+                            onChange={(e) => setStatus(e.target.value)}>
+
+                            <option value="upcoming">Upcoming</option>
+                            <option value="past">Past</option>
+                            <option value="saved">Saved</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label htmlFor="startDate">Start Date</label>
+                        <input
+                            id="startDate"
+                            type="date"
+                            value={startDate}
+                            onChange={(e) => setstartDate(e.target.value)}
+                            />
+                    </div>
+
+                    <div>
+                        <label htmlFor="endDate">End Date</label>
+                        <input
+                            id="endDate"
+                            type="date"
+                            value={endDate}
+                            onChange={(e) => setendDate(e.target.value)}
+                            />
+                    </div>
+
+                    {updateError && (
+                        <p>{updateError}</p>
+                    )}
+
+                    <button type="submit" className="submit-btn">
+                        Save Changes
+                    </button>
+                </form>
+            </main>
+        </>
+    );
+};
+
+export default TripDetailsPage;

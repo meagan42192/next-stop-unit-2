@@ -1,0 +1,95 @@
+import {createContext, useEffect, useState} from "react";
+
+export const DataContext = createContext();
+
+export const DataContextProvider = ({ children }) => {
+    const [isLoading, setIsLoading] = useState(true);
+    const [tripsLoading, setTripsLoading] = useState(true);
+    const [excursionsLoading, setExcursionsLoading] = useState(true);
+    const [allDestinations, setAllDestinations] = useState([]);
+    const [destinationsError, setDestinationsError] = useState('');
+    const [allExcursions, setAllExcursions] = useState([]);
+    const [excursionsError, setExcursionsError] = useState('');
+    const [allTrips, setAllTrips] = useState([]);
+    const [tripsError, setTripsError] = useState('');
+
+    const fetchDestinations = async () => {
+        try {
+            const response = await fetch('http://localhost:8080/api/destinations');
+
+            if (!response.ok) {
+                throw new Error(`ERROR - Status ${response.status}`);
+            } else {
+                const data = await response.json();
+                setAllDestinations(data);
+                setDestinationsError('');
+            }
+        } catch (error) {
+            setDestinationsError(error.message);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const fetchExcursions = async () => {
+        try {
+            const response = await fetch('http://localhost:8080/api/excursions');
+
+            if (!response.ok) {
+                throw new Error(`ERROR - Status ${response.status}`);
+            } else {
+                const data = await response.json();
+                setAllExcursions(data);
+                setExcursionsError('');
+            }
+        } catch (error){
+            setExcursionsError(error.message);
+        } finally {
+            setExcursionsLoading(false);
+        }
+    };
+
+    const fetchTrips = async () => {
+        try {
+            const response = await fetch('http://localhost:8080/api/trips');
+
+            if (!response.ok) {
+                throw new Error(`ERROR - Status ${response.status}`);
+            } else {
+                const data = await response.json();
+                setAllTrips(data);
+                setTripsError('');
+            }
+        } catch (error){
+            setTripsError(error.message);
+        } finally {
+            setTripsLoading(false);
+        }
+    };
+
+
+
+    useEffect(() => {
+        fetchDestinations();
+        fetchExcursions();
+        fetchTrips()
+    }, []);
+
+    return (
+        <DataContext.Provider
+            value={{
+                isLoading: isLoading || tripsLoading || excursionsLoading,
+                allDestinations,
+                destinationsError,
+                fetchDestinations,
+                allExcursions,
+                excursionsError,
+                fetchExcursions,
+                allTrips,
+                tripsError,
+                fetchTrips
+            }}>
+            {children}
+        </DataContext.Provider>
+    );
+};
