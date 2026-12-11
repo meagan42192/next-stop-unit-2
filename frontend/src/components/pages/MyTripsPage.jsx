@@ -1,39 +1,45 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { DataContext } from "../../context/DataContext.jsx";
+import ErrorPage from "./ErrorPage.jsx";
 import Header from "../layout/Header";
 
-const MyTripsPage = ({ myTrips, setMyTrips }) => {
+const MyTripsPage = () => {
 
     const [activeTab, setActiveTab] = useState("upcoming");
+    const { allTrips, allExcursions, isLoading, tripsError, excursionsError } = useContext(DataContext);
 
 
-    const upcomingTrips = myTrips.filter(
-        (trip) => trip.status === "upcoming"
+    const upcomingTrips = allTrips.filter(
+        (trip) => trip.status.toLowerCase() === "upcoming"
     );
 
-    const pastTrips = myTrips.filter(
-        (trip) => trip.status === "past"
+    const pastTrips = allTrips.filter(
+        (trip) => trip.status.toLowerCase() === "past"
     );
 
-    const savedTrips = myTrips.filter(
-        (trip) => trip.status === "saved"
+    const savedTrips = allTrips.filter(
+        (trip) => trip.statustoLowerCase() === "saved"
     );
 
 
     const daysTraveled = pastTrips.reduce(
-        (total, trip) => total + trip.lengthOfStayDays,
+        (total, trip) => total + trip.destination.lengthOfStayDays,
         0
     );
 
+    if (isLoading) {
+        return <p>Loading trips...</p>
+    }
 
-    const handleSingleDelete = (id, status) => {
-
-        const updatedTrips = myTrips.filter(
-            (trip) => !(trip.id === id && trip.status === status)
+    if (tripsError || excursionsError){
+        return (
+            <ErrorPage>
+                <p>
+                    {tripsError || excursionsError}
+                </p>
+            </ErrorPage>
         );
-
-        setMyTrips(updatedTrips);
-    };
-
+    }
 
     return (
         <>
@@ -115,14 +121,14 @@ const MyTripsPage = ({ myTrips, setMyTrips }) => {
                                 <div className="trip-card" key={trip.id}>
                                     <img
                                         className="trip-card-image"
-                                        src={trip.image}
-                                        alt={trip.location}
+                                        src={trip.destination.image}
+                                        alt={trip.destination.location}
                                     />
 
                                     <div className="trip-card-content">
-                                        <h2>{trip.location}</h2>
+                                        <h2>{trip.tripName}</h2>
                                         <p>
-                                            {trip.lengthOfStayDays} Days
+                                            {trip.destination.lengthOfStayDays} Days
                                         </p>
 
 
@@ -130,10 +136,10 @@ const MyTripsPage = ({ myTrips, setMyTrips }) => {
                                             <div>
                                                 <strong>Flight</strong>
                                                 <p>
-                                                    {trip.flightDetails.airline}
+                                                    {trip.destination.airline}
                                                 </p>
                                                 <p>
-                                                    ${trip.flightDetails.flightCost}
+                                                    ${trip.destination.flightCost}
                                                 </p>
                                             </div>
 
@@ -141,16 +147,18 @@ const MyTripsPage = ({ myTrips, setMyTrips }) => {
                                             <div>
                                                 <strong>Hotel</strong>
                                                 <p>
-                                                    {trip.hotelDetails.hotelName}
+                                                    {trip.destination.hotelName}
                                                 </p>
                                                 <p>
-                                                    ${trip.hotelDetails.hotelCost}
+                                                    ${trip.destination.hotelCost}
                                                 </p>
                                             </div>
                                             <div>
                                                 <strong>Excursions</strong>
                                                 <p>
-                                                    {trip.excursions.length} Activities
+                                                    {allExcursions.filter(
+                                                        (excursion) => excursion.destination.id === trip.destination.id).length}
+                                                    Activities
                                                 </p>
                                             </div>
                                         </div>
@@ -162,10 +170,10 @@ const MyTripsPage = ({ myTrips, setMyTrips }) => {
                                             </strong>
 
                                             <span>
-                                                ${trip.tripTotal}
+                                                ${trip.destination.tripTotal}
                                             </span>
 
-                                            <button
+                                            <button disabled
                                                 onClick={() =>
                                                     handleSingleDelete(
                                                         trip.id,
@@ -195,15 +203,15 @@ const MyTripsPage = ({ myTrips, setMyTrips }) => {
                                 <div className="trip-card" key={trip.id}>
                                     <img
                                         className="trip-card-image"
-                                        src={trip.image}
-                                        alt={trip.location}
+                                        src={trip.destination.image}
+                                        alt={trip.destination.location}
                                     />
                                     <div className="trip-card-content">
 
-                                        <h2>{trip.location}</h2>
+                                        <h2>{trip.tripName}</h2>
 
                                         <p>
-                                            {trip.lengthOfStayDays} Days
+                                            {trip.destination.lengthOfStayDays} Days
                                         </p>
 
                                         <div className="trip-plan-details">
@@ -211,27 +219,29 @@ const MyTripsPage = ({ myTrips, setMyTrips }) => {
                                             <div>
                                                 <strong>Flight</strong>
                                                 <p>
-                                                    {trip.flightDetails.airline}
+                                                    {trip.destination.airline}
                                                 </p>
                                                 <p>
-                                                    ${trip.flightDetails.flightCost}
+                                                    ${trip.destination.flightCost}
                                                 </p>
                                             </div>
 
                                             <div>
                                                 <strong>Hotel</strong>
                                                 <p>
-                                                    {trip.hotelDetails.hotelName}
+                                                    {trip.destination.hotelName}
                                                 </p>
                                                 <p>
-                                                    ${trip.hotelDetails.hotelCost}
+                                                    ${trip.destination.hotelCost}
                                                 </p>
                                             </div>
 
                                             <div>
                                                 <strong>Excursions</strong>
                                                 <p>
-                                                    {trip.excursions.length} Activities
+                                                    {allExcursions.filter(
+                                                        (excursion) => excursion.destination.id === trip.destination.id).length}
+                                                    Activities
                                                 </p>
                                             </div>
 
@@ -244,10 +254,10 @@ const MyTripsPage = ({ myTrips, setMyTrips }) => {
                                             </strong>
 
                                             <span>
-                                                ${trip.tripTotal}
+                                                ${trip.destination.tripTotal}
                                             </span>
 
-                                            <button
+                                            <button disabled
                                                 onClick={() =>
                                                     handleSingleDelete(
                                                         trip.id,
@@ -277,38 +287,40 @@ const MyTripsPage = ({ myTrips, setMyTrips }) => {
                                 <div className="trip-card" key={trip.id}>
                                     <img
                                         className="trip-card-image"
-                                        src={trip.image}
-                                        alt={trip.location}
+                                        src={trip.destination.image}
+                                        alt={trip.destination.location}
                                     />
                                     <div className="trip-card-content">
-                                        <h2>{trip.location}</h2>
+                                        <h2>{trip.tripName}</h2>
                                         <p>
-                                            {trip.lengthOfStayDays} Days
+                                            {trip.destination.lengthOfStayDays} Days
                                         </p>
 
                                         <div className="trip-plan-details">
                                             <div>
                                                 <strong>Flight</strong>
                                                 <p>
-                                                    {trip.flightDetails.airline}
+                                                    {trip.destination.airline}
                                                 </p>
                                                 <p>
-                                                    ${trip.flightDetails.flightCost}
+                                                    ${trip.destination.flightCost}
                                                 </p>
                                             </div>
                                             <div>
                                                 <strong>Hotel</strong>
                                                 <p>
-                                                    {trip.hotelDetails.hotelName}
+                                                    {trip.destination.hotelName}
                                                 </p>
                                                 <p>
-                                                    ${trip.hotelDetails.hotelCost}
+                                                    ${trip.destination.hotelCost}
                                                 </p>
                                             </div>
                                             <div>
                                                 <strong>Excursions</strong>
                                                 <p>
-                                                    {trip.excursions.length} Activities
+                                                    {allExcursions.filter(
+                                                        (excursion) => excursion.destination.id === trip.destination.id).length}
+                                                    Activities
                                                 </p>
                                             </div>
                                         </div>
@@ -318,9 +330,9 @@ const MyTripsPage = ({ myTrips, setMyTrips }) => {
                                                 Trip Total
                                             </strong>
                                             <span>
-                                                ${trip.tripTotal}
+                                                ${trip.destination.tripTotal}
                                             </span>
-                                            <button
+                                            <button disabled
                                                 onClick={() =>
                                                     handleSingleDelete(
                                                         trip.id,
