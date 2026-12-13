@@ -52,7 +52,34 @@ function PackingList() {
             setAddPackingListError('Packing List name is required');
             return;
         }
-    }
+
+        const newPackingList = {
+            name: packingListName
+        };
+
+        try{
+            const response = await fetch(
+                'http://localhost:8080/api/packinglists/add',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(newPackingList)
+                }
+            );
+
+            if(!response.ok){
+                throw new Error(`ERROR - Status ${response.status}`);
+            } else {
+                await fetchPackingLists();
+                setPackingListName();
+            }
+        } catch (error){
+            setAddPackingListError(error.message);
+        }
+    };
+
     return (
         <>
         <Header />
