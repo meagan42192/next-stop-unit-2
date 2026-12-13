@@ -8,7 +8,10 @@ function PackingList() {
         allPackingLists,
         packingListsError,
         packingListsLoading,
-        fetchPackingLists
+        fetchPackingLists,
+        allPackingItems,
+        packingItemsError,
+        packingItemsLoading
     } = useContext(DataContext);
 
     const [item, setItem] = useState("");
@@ -19,6 +22,11 @@ function PackingList() {
     const [editingListId, setEditingListId] = useState(null);
     const [updatedListName, setUpdatedListName] = useState('');
     const [updateListError, setUpdateListError] = useState('');
+    const [selectedPackingListId, setSelectedPackingListId] = useState(null);
+    const selectedPackingItems = allPackingItems.filter((packingItem) => {
+        return packingItem.packingList.id === selectedPackingListId;
+        }
+    );
     const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
