@@ -7,12 +7,15 @@ function PackingList() {
     const {
         allPackingLists,
         packingListsError,
-        packingListsLoading
+        packingListsLoading,
+        fetchPackingLists
     } = useContext(DataContext);
 
     const [item, setItem] = useState("");
     const [selectedValue, setSelectedValue] = useState('');
     const [packingItems, setPackingItems] = useState([]);
+    const [packingListName, setPackingListName] = useState('');
+    const [addPackingListError, setAddPackingListError] = useState('');
     const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
@@ -143,6 +146,8 @@ function PackingList() {
         </div>
         </>
     );
+
+    const handleAddPackingList = async (e) =>
 }
 
 export default PackingList;
