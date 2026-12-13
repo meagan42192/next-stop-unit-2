@@ -23,9 +23,11 @@ function PackingList() {
     const [updatedListName, setUpdatedListName] = useState('');
     const [updateListError, setUpdateListError] = useState('');
     const [selectedPackingListId, setSelectedPackingListId] = useState(null);
-    const selectedPackingItems = allPackingItems.filter((packingItem) => {
-        return packingItem.packingList.id === selectedPackingListId;
-        }
+    const selectedPackingItems = allPackingItems.filter(
+        (packingItem) => packingItem.packingList.id === selectedPackingListId
+    );
+    const selectedPackingList = allPackingLists.find(
+        (packingList) => packingList.id === selectedPackingListId
     );
     const handleChange = (event) => {
     setSelectedValue(event.target.value);
@@ -175,6 +177,23 @@ function PackingList() {
                 <p>{packingListsError}</p>
             )}
 
+            {!selectedPackingList && (
+                <p>Select a packing list to view its items</p>
+            )}
+
+            {packingItemsLoading && (
+                <p>Loading packing items...</p>
+            )}
+
+            {packingItemsError && (
+                <p>{packingItemsError}</p>
+            )}
+
+            {selectedPackingList && !packingItemsLoading &&
+                !packingItemsError && selectedPackingItems.length === 0 && (
+                    <p>No items have been added to this packing list</p>
+                )}
+
             {!packingListsLoading && !packingListsError && (
                 <ul className="my-packing-list-ul">
                     {allPackingLists.map((packingList) => (
@@ -206,6 +225,13 @@ function PackingList() {
                             ) : (
                                 <>
                                     {packingList.name}
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedPackingListId(packingList.id)}
+                                        >
+                                        View List
+                                    </button>
 
                                     <button
                                         type="button"
@@ -267,9 +293,11 @@ function PackingList() {
 
             {/* Packing List */}
             <div className="my-packing-list-container">
-                <h2>My Packing List</h2>
+                <h2>
+                    {selectedPackingList ? selectedPackingList.name : "My Packing List"}
+                </h2>
             <ul className="my-packing-list-ul">
-            {packingItems.map((packingItem) => (
+            {selectedPackingItems.map((packingItem) => (
                 <li key={packingItem.id}>
                     <label>
                         <input
