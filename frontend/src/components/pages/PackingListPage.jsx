@@ -171,7 +171,42 @@ function PackingList() {
                 <ul className="my-packing-list-ul">
                     {allPackingLists.map((packingList) => (
                         <li key={packingList.id}>
-                            {editingListId}
+                            {editingListId === packingList.id ? (
+                                <form onSubmit={handleAddPackingList}>
+                                    <input
+                                        className="add-item"
+                                        type="text"
+                                        aria-label="Packing list name"
+                                        value={updatedListName}
+                                        onChange={(e) => setUpdatedListName(e.target.value)}/>
+
+                                    <button type="submit">
+                                        Save
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={handleCancelEdit}
+                                    >
+                                        Cancel
+                                    </button>
+
+                                    {updateListError && (
+                                        <p>{updateListError}</p>
+                                    )}
+                                </form>
+                            ) : (
+                                <>
+                                    {packingList.name}
+
+                                    <button
+                                        type="button"
+                                        onClick={() => handleEditPackingList(packingList)}
+                                        >
+                                        Rename
+                                    </button>
+                                </>
+                            )}
                         </li>
                         ))}
                 </ul>
