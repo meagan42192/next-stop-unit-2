@@ -16,6 +16,9 @@ function PackingList() {
     const [packingItems, setPackingItems] = useState([]);
     const [packingListName, setPackingListName] = useState('');
     const [addPackingListError, setAddPackingListError] = useState('');
+    const [editingListId, setEditingListId] = useState(null);
+    const [updatedListName, setUpdatedListName] = useState('');
+    const [updateListError, setUpdateListError] = useState('');
     const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
@@ -80,6 +83,55 @@ function PackingList() {
         }
     };
 
+    const handleEditPackingList = (packingList) => {
+        setEditingListId(packingList.id);
+        setUpdatedListName(packingList.name);
+        setUpdateListError('');
+    };
+
+    const handleUpdatePackingList = async (e) => {
+        e.preventDefault();
+        setUpdateListError('');
+
+        if (updatedListName.trim() === '') {
+            setUpdateListError('Packing list name is required.');
+            return;
+        }
+
+        const updatedPackingList = {
+            name: updatedListName
+        };
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/packinglists/update/${editingListId}`,
+                {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(updatedPackingList)
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(`ERROR - Status ${response.status}`);
+            } else {
+                await fetchPackingLists();
+                setEditingListId(null);
+                setUpdatedListName('');
+            }
+        } catch (error) {
+            setUpdateListError(error.message);
+        }
+    };
+
+    const handleCancelEdit = () => {
+        setEditingListId(null);
+        setUpdatedListName('');
+        setUpdateListError('');
+    };
+
     return (
         <>
         <Header />
@@ -119,7 +171,7 @@ function PackingList() {
                 <ul className="my-packing-list-ul">
                     {allPackingLists.map((packingList) => (
                         <li key={packingList.id}>
-                            {packingList.name}
+                            {editingListId}
                         </li>
                         ))}
                 </ul>
