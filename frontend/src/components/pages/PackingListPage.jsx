@@ -44,6 +44,15 @@ function PackingList() {
                 newItem
         ]);
   };
+    const handleAddPackingList = async (e) => {
+        e.preventDefault();
+        setAddPackingListError('');
+
+        if (packingListName.trim() === ''){
+            setAddPackingListError('Packing List name is required');
+            return;
+        }
+    }
     return (
         <>
         <Header />
@@ -147,7 +156,6 @@ function PackingList() {
         </>
     );
 
-    const handleAddPackingList = async (e) =>
 }
 
 export default PackingList;
