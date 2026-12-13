@@ -87,6 +87,26 @@ function PackingList() {
         <div className="my-packing-list-container">
             <h2>My Saved Packing Lists</h2>
 
+            <form onSubmit={handleAddPackingList}>
+                <label htmlFor="packingListName">Packing List Name</label>
+
+                <input
+                    id="packingListName"
+                    className="add-item"
+                    type="text"
+                    placeholder="Enter packing list name"
+                    value={packingListName}
+                    onChange={(e) => setPackingListName(e.target.value)}/>
+
+                <button type="submit" className="submit-btn">
+                    Create Packing list
+                </button>
+
+                {addPackingListError && (
+                    <p>{addPackingListError}</p>
+                )}
+            </form>
+
             {packingListsLoading && (
                 <p>Loading packing lists...</p>
             )}
