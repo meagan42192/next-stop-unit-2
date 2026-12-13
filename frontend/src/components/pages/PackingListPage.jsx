@@ -1,8 +1,15 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import categories from "../../data/packingListCatData";
 import Header from "../layout/Header";
+import { DataContext } from "../../context/DataContext.jsx";
 
 function PackingList() {
+    const {
+        allPackingLists,
+        packingListsError,
+        packingListsLoading
+    } = useContext(DataContext);
+
     const [item, setItem] = useState("");
     const [selectedValue, setSelectedValue] = useState('');
     const [packingItems, setPackingItems] = useState([]);
@@ -38,6 +45,33 @@ function PackingList() {
         <>
         <Header />
     <div className="packing-list-container">
+        <div className="my-packing-list-container">
+            <h2>My Saved Packing Lists</h2>
+
+            {packingListsLoading && (
+                <p>Loading packing lists...</p>
+            )}
+
+            {packingListsError && (
+                <p>{packingListsError}</p>
+            )}
+
+            {!packingListsLoading && !packingListsError && (
+                <ul className="my-packing-list-ul">
+                    {allPackingLists.map((packingList) => (
+                        <li key={packingList.id}>
+                            {packingList.name}
+                        </li>
+                        ))}
+                </ul>
+            )}
+
+            {!packingListsLoading && !packingListsError &&
+                allPackingLists.length === 0 && (
+                    <p>No saved packinglists yet.</p>
+                )}
+        </div>
+
         <div className="add-item-container">
             <h2 className="add-item-header">Add an Item</h2>
 
