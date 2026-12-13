@@ -76,7 +76,7 @@ function PackingList() {
                 throw new Error(`ERROR - Status ${response.status}`);
             } else {
                 await fetchPackingLists();
-                setPackingListName();
+                setPackingListName('');
             }
         } catch (error){
             setAddPackingListError(error.message);
@@ -172,7 +172,7 @@ function PackingList() {
                     {allPackingLists.map((packingList) => (
                         <li key={packingList.id}>
                             {editingListId === packingList.id ? (
-                                <form onSubmit={handleAddPackingList}>
+                                <form onSubmit={handleUpdatePackingList}>
                                     <input
                                         className="add-item"
                                         type="text"
