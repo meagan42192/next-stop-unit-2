@@ -9,6 +9,7 @@ import MyTripsPage from './components/pages/MyTripsPage';
 import AboutPage from './components/pages/AboutPage';
 import ErrorPage from './components/pages/ErrorPage';
 import TripDetailsPage from "./components/pages/TripDetailsPage.jsx";
+import PackingListDetailsPage from './components/pages/PackingListDetailsPage';
 
 function App() {
 
@@ -26,6 +27,8 @@ function App() {
                 <Route path="*" element={<ErrorPage />} />
 
                 <Route path="/trips/:id" element={<TripDetailsPage />} />
+
+                <Route path="/list/:id" element={<PackingListDetailsPage />} />
 
 
                 <Route

@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
-import categories from "../../data/packingListCatData";
 import Header from "../layout/Header";
 import { DataContext } from "../../context/DataContext.jsx";
+import {Link} from "react-router-dom";
 
 function PackingList() {
     const {
@@ -9,54 +9,14 @@ function PackingList() {
         packingListsError,
         packingListsLoading,
         fetchPackingLists,
-        allPackingItems,
-        packingItemsError,
-        packingItemsLoading
     } = useContext(DataContext);
 
-    const [item, setItem] = useState("");
-    const [selectedValue, setSelectedValue] = useState('');
-    const [packingItems, setPackingItems] = useState([]);
     const [packingListName, setPackingListName] = useState('');
     const [addPackingListError, setAddPackingListError] = useState('');
     const [editingListId, setEditingListId] = useState(null);
     const [updatedListName, setUpdatedListName] = useState('');
     const [updateListError, setUpdateListError] = useState('');
-    const [selectedPackingListId, setSelectedPackingListId] = useState(null);
-    const selectedPackingItems = allPackingItems.filter(
-        (packingItem) => packingItem.packingList.id === selectedPackingListId
-    );
-    const selectedPackingList = allPackingLists.find(
-        (packingList) => packingList.id === selectedPackingListId
-    );
-    const handleChange = (event) => {
-    setSelectedValue(event.target.value);
-  };
-    const handleClear = () => {
-    setSelectedValue(''); 
-  };
-    const clearList = () => {
-    setPackingItems([]);
-  };
-  const handleSingleDelete = (id) => {
-    const updatedPackingItems = packingItems.filter(
-        (packingItem) => packingItem.id !== id);
-    setPackingItems(updatedPackingItems);
-  };
 
-
-  function HandleAddItems (){
-        const newItem = {
-        id: Date.now(),
-        name: item,
-        category: selectedValue
-    };
-
-            setPackingItems([
-                ...packingItems,
-                newItem
-        ]);
-  };
     const handleAddPackingList = async (e) => {
         e.preventDefault();
         setAddPackingListError('');
@@ -177,23 +137,6 @@ function PackingList() {
                 <p>{packingListsError}</p>
             )}
 
-            {!selectedPackingList && (
-                <p>Select a packing list to view its items</p>
-            )}
-
-            {packingItemsLoading && (
-                <p>Loading packing items...</p>
-            )}
-
-            {packingItemsError && (
-                <p>{packingItemsError}</p>
-            )}
-
-            {selectedPackingList && !packingItemsLoading &&
-                !packingItemsError && selectedPackingItems.length === 0 && (
-                    <p>No items have been added to this packing list</p>
-                )}
-
             {!packingListsLoading && !packingListsError && (
                 <ul className="my-packing-list-ul">
                     {allPackingLists.map((packingList) => (
@@ -226,12 +169,9 @@ function PackingList() {
                                 <>
                                     {packingList.name}
 
-                                    <button
-                                        type="button"
-                                        onClick={() => setSelectedPackingListId(packingList.id)}
-                                        >
-                                        View List
-                                    </button>
+                                        <Link to={`/list/${packingList.id}`}>
+                                            View List
+                                        </Link>
 
                                     <button
                                         type="button"
@@ -248,84 +188,12 @@ function PackingList() {
 
             {!packingListsLoading && !packingListsError &&
                 allPackingLists.length === 0 && (
-                    <p>No saved packinglists yet.</p>
+                    <p>No saved packing lists yet.</p>
                 )}
         </div>
-
-        <div className="add-item-container">
-            <h2 className="add-item-header">Add an Item</h2>
-
-             {/* Input New Item Text Field */}
-            <input className="add-item"
-            placeholder="Add a new item"
-            value={item}
-            onChange={(e) => setItem(e.target.value)}
-            />
-
-            {/* Category Drop Down */} 
-            <select 
-            className="add-item-input"
-            value={selectedValue}
-            onChange={handleChange}
-            >
-            <option value="" disabled> 
-                Select a Category
-            </option> 
-            {categories.map((category) => (
-            <option key={category} value={category}>
-                {category}
-            </option>
-            ))}        
-            </select>
-
-             {/* Add Item Button */}
-            <button id="add-item-btn" className="submit-btn"
-            onClick={() => {
-                HandleAddItems();
-                setItem("");
-                handleClear();
-            }}
-            disabled ={item.length === 0 || selectedValue === ""}
-            >
-            Add Item
-            </button>
-        </div>
-
-            {/* Packing List */}
-            <div className="my-packing-list-container">
-                <h2>
-                    {selectedPackingList ? selectedPackingList.name : "My Packing List"}
-                </h2>
-            <ul className="my-packing-list-ul">
-            {selectedPackingItems.map((packingItem) => (
-                <li key={packingItem.id}>
-                    <label>
-                        <input
-                        className="checkbox-input"
-                        type="checkbox"
-                        />
-                    <span className="packing-item-name">
-                        {packingItem.name}
-                    </span> 
-                    <span className="packing-item-category">
-                        {packingItem.category}
-                    </span>
-                    </label>
-                    <button className="single-delete-btn" onClick={() => {
-                        handleSingleDelete(packingItem.id)
-                    }}>X</button>
-                </li>
-))}
-
-            </ul>
-            <button id="clear-all-btn" className="submit-btn" onClick={clearList}>
-                Clear List
-            </button>
-            </div>
-        </div>
+    </div>
         </>
     );
-
 }
 
 export default PackingList;
