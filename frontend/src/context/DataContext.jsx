@@ -15,6 +15,9 @@ export const DataContextProvider = ({ children }) => {
     const [allPackingLists, setAllPackingLists] = useState([]);
     const [packingListsError, setPackingListsError] = useState('');
     const [packingListsLoading, setPackingListsLoading] = useState(true);
+    const [allPackingItems, setAllPackingItems] = useState([]);
+    const [packingItemsError, setPackingItemsError] = useState('');
+    const [packingItemsLoading, setPackingItemsLoading] = useState(true);
 
 
     const fetchDestinations = async () => {
@@ -89,12 +92,31 @@ export const DataContextProvider = ({ children }) => {
         }
     };
 
+    const fetchPackingItems = async () => {
+        try {
+            const response = await fetch('http://localhost:8080/api/packingitems');
+
+            if (!response.ok) {
+                throw new Error(`ERROR - Status ${response.status}`);
+            } else {
+                const data = await response.json();
+                setAllPackingItems(data);
+                setPackingItemsError('');
+            }
+        } catch (error){
+            setPackingItemsError(error.message);
+        } finally {
+            setPackingItemsLoading(false);
+        }
+    };
+
 
     useEffect(() => {
         fetchDestinations();
         fetchExcursions();
         fetchTrips();
         fetchPackingLists();
+        fetchPackingItems();
     }, []);
 
     return (
@@ -113,7 +135,11 @@ export const DataContextProvider = ({ children }) => {
                 allPackingLists,
                 packingListsError,
                 packingListsLoading,
-                fetchPackingLists
+                fetchPackingLists,
+                allPackingItems,
+                packingItemsError,
+                packingItemsLoading,
+                fetchPackingItems
             }}>
             {children}
         </DataContext.Provider>
