@@ -28,14 +28,11 @@ const HomePage = () => {
 
             let homeJSX = filteredDestinations.map((destination) => {
                 return (
-                    <Link
-                        key={destination.id}
-                        to={`/destination/${destination.id}`}
-                    >
-                        <li className="destination-card-item">
+                    <li key={destination.id} className="destination-card-item">
+                        <Link to={`/destination/${destination.id}`}>
                             <DestinationCard destination={destination} />
-                        </li>
-                    </Link>
+                        </Link>
+                    </li>
                 );
             });
 
@@ -56,7 +53,7 @@ const HomePage = () => {
                         />
                     </div>
                     {filteredDestinations.length ? (
-                        <div className="destination-card">{homeJSX}</div>
+                        <ul className="destination-card">{homeJSX}</ul>
                     ) : (
                         <p>
                             There are no items to display

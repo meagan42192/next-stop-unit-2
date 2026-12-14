@@ -105,9 +105,9 @@ function PackingList() {
     return (
         <>
         <Header />
-    <div className="packing-list-container">
+    <main className="packing-list-container">
         <div className="my-packing-list-container">
-            <h2>My Saved Packing Lists</h2>
+            <h1>My Saved Packing Lists</h1>
 
             <form onSubmit={handleAddPackingList}>
                 <label htmlFor="packingListName">Packing List Name</label>
@@ -191,7 +191,7 @@ function PackingList() {
                     <p>No saved packing lists yet.</p>
                 )}
         </div>
-    </div>
+    </main>
         </>
     );
 }

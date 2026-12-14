@@ -8,7 +8,7 @@ const MyTripsPage = () => {
 
     const [activeTab, setActiveTab] = useState("upcoming");
     const [deleteError, setDeleteError] = useState('');
-    const { allTrips, allExcursions, isLoading, tripsError, excursionsError, fetchTrips } = useContext(DataContext);
+    const { allTrips, allExcursions, isLoading, tripsError, excursionsError, fetchTrips, fetchTripPackingItems } = useContext(DataContext);
 
 
     const upcomingTrips = allTrips.filter(
