@@ -173,6 +173,17 @@ const TripDetailsPage = () => {
                 {trip.status.toLowerCase() === "upcoming" && (
                     <section className="trip-packing-container">
                         <h2>Trip Packing Checklist</h2>
+
+                        <select value-{selectedPackingListId} onChange={(e) => seetSelectedPackingListId(e.target.value)}>
+                            <option value="">Select a packing List</option>
+
+                            {allPackingLists.map((packingList) => (
+                                <option key={packingList.id} value={packingList.id}>
+                                    {packingList.name}
+                                </option>
+                            ))}
+                        </select>
+
                         {tripPackingItemsError && (
                             <p>{tripPackingItemsError}</p>
                         )}
