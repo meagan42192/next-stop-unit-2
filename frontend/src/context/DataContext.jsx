@@ -18,7 +18,9 @@ export const DataContextProvider = ({ children }) => {
     const [allPackingItems, setAllPackingItems] = useState([]);
     const [packingItemsError, setPackingItemsError] = useState('');
     const [packingItemsLoading, setPackingItemsLoading] = useState(true);
-
+    const [allTripPackingItems, setAllTripPackingItems] = useState([]);
+    const [tripPackingItemsError, setTripPackingItemsError] = useState('');
+    const [tripPackingItemsLoading, setTripPackingItemsLoading] = useState(true);
 
     const fetchDestinations = async () => {
         try {
@@ -110,6 +112,26 @@ export const DataContextProvider = ({ children }) => {
         }
     };
 
+    const fetchTripPackingItems = async () => {
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/trippackingitems`
+            );
+
+            if (!response.ok) {
+                throw new Error(`ERROR-Status ${response.status}`);
+            } else {
+                const data = await response.json();
+                setAllTripPackingItems(data);
+                setTripPackingItemsError('');
+            }
+        } catch (error) {
+            setTripPackingItemsError(error.message);
+        } finally {
+            setTripPackingItemsLoading(false);
+        }
+    }
+
 
     useEffect(() => {
         fetchDestinations();
@@ -117,6 +139,7 @@ export const DataContextProvider = ({ children }) => {
         fetchTrips();
         fetchPackingLists();
         fetchPackingItems();
+        fetchTripPackingItems();
     }, []);
 
     return (
@@ -139,7 +162,11 @@ export const DataContextProvider = ({ children }) => {
                 allPackingItems,
                 packingItemsError,
                 packingItemsLoading,
-                fetchPackingItems
+                fetchPackingItems,
+                allTripPackingItems,
+                tripPackingItemsError,
+                tripPackingItemsLoading,
+                fetchTripPackingItems
             }}>
             {children}
         </DataContext.Provider>
