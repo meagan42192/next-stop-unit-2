@@ -174,7 +174,7 @@ const TripDetailsPage = () => {
                     <section className="trip-packing-container">
                         <h2>Trip Packing Checklist</h2>
 
-                        <select value-{selectedPackingListId} onChange={(e) => seetSelectedPackingListId(e.target.value)}>
+                        <select value={selectedPackingListId} onChange={(e) => seetSelectedPackingListId(e.target.value)}>
                             <option value="">Select a packing List</option>
 
                             {allPackingLists.map((packingList) => (
