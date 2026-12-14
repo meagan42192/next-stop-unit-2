@@ -45,6 +45,50 @@ function PackingListDetailsPage() {
         return <p>Packing list not found.</p>;
     }
 
+    const handleAddItem = async (e) => {
+        e.preventDefault();
+        setAddItemError('');
+
+        if (item.trim() === '') {
+            setAddItemError('Item name is required.');
+            return;
+        }
+
+        if (selectedValue === '') {
+            setAddItemError('Please select a category.');
+            return;
+        }
+
+        const newPackingItem = {
+            name: item,
+            category: selectedValue,
+            packingListId: Number(id)
+        };
+
+        try {
+            const response = await fetch(
+                'http://localhost:8080/api/packingitems/add',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(newPackingItem)
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(`ERROR - Status ${response.status}`);
+            } else {
+                await fetchPackingItems();
+                setItem('');
+                setSelectedValue('');
+            }
+        } catch (error) {
+            setAddItemError(error.message);
+        }
+    };
+
     return (
         <>
             <Header />
