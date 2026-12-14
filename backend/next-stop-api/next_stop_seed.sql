@@ -41,4 +41,45 @@ VALUES
     ('Broadway Show', 'Experience the excitement of New York City''s Theater District with an evening Broadway performance. Enjoy world-class acting, music, and entertainment in one of the city''s iconic theaters.', 2.5, 175, 8),
     ('New York Food & Neighborhood Tour', 'Explore some of Manhattan''s most famous neighborhoods while sampling classic New York favorites along the way. Try pizza, bagels, and other local specialties while discovering hidden spots and learning about the city''s history.', 3, 90, 8);
 
+
+INSERT INTO packing_list (name)
+VALUES
+    ('Summer Pack'),
+    ('Winter Pack'),
+    ('Essentials Pack');
+
+
+INSERT INTO packing_item (name, category, packing_list_id)
+VALUES
+    ('Sunscreen', 'Toiletries', 1),
+    ('Swimsuit', 'Clothing', 1),
+    ('Sunglasses', 'Essentials', 1),
+    ('Shorts', 'Clothing', 1),
+    ('T-Shirts', 'Clothing', 1),
+    ('Sandals', 'Clothing', 1),
+    ('Beach Towel', 'Other', 1);
+
+
+INSERT INTO packing_item (name, category, packing_list_id)
+VALUES
+    ('Winter Coat', 'Clothing', 2),
+    ('Gloves', 'Clothing', 2),
+    ('Warm Socks', 'Clothing', 2),
+    ('Sweaters', 'Clothing', 2),
+    ('Winter Boots', 'Clothing', 2),
+    ('Scarf', 'Clothing', 2),
+    ('Hand Warmers', 'Other', 2);
+
+
+INSERT INTO packing_item (name, category, packing_list_id)
+VALUES
+    ('Passport', 'Essentials', 3),
+    ('Wallet', 'Essentials', 3),
+    ('Phone Charger', 'Electronics', 3),
+    ('Toothbrush', 'Toiletries', 3),
+    ('Toothpaste', 'Toiletries', 3),
+    ('Deodorant', 'Toiletries', 3),
+    ('Headphones', 'Electronics', 3),
+    ('Medications', 'Essentials', 3);
+
 COMMIT;
