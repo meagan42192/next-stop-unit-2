@@ -56,6 +56,7 @@ const MyTripsPage = () => {
                 throw new Error (`ERROR - Status ${response.status}`);
             } else {
                 await fetchTrips();
+                await fetchTripPackingItems();
             }
         } catch (error) {
             setDeleteError(error.message);
