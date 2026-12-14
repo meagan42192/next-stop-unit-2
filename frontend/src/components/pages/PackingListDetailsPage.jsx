@@ -20,6 +20,7 @@ function PackingListDetailsPage() {
     const [item, setItem] = useState("");
     const [selectedValue, setSelectedValue] = useState('');
     const [addItemError, setAddItemError] = useState('');
+    const [deleteItemError, setDeleteItemError] = useState('');
 
     const selectedPackingList = allPackingLists.find(
         (packingList) => packingList.id === Number(id)
@@ -89,6 +90,27 @@ function PackingListDetailsPage() {
         }
     };
 
+    const handleDeleteItem = async (id) => {
+        setDeleteItemError('');
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/packingitems/delete/${id}`,
+                {
+                    method: 'DELETE'
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(`ERROR - Status ${response.status}`);
+            } else {
+                await fetchPackingItems();
+            }
+        } catch (error) {
+            setDeleteItemError(error.message);
+        }
+    };
+
     return (
         <>
             <Header />
@@ -146,6 +168,10 @@ function PackingListDetailsPage() {
                         <p>No items have been added to this packing list.</p>
                     )}
 
+                    {deleteItemError && (
+                        <p>{deleteItemError}</p>
+                    )}
+
                     <ul className="my-packing-list-ul">
                         {selectedPackingItems.map((packingItem) => (
                             <li key={packingItem.id}>
@@ -157,6 +183,10 @@ function PackingListDetailsPage() {
                                 <span className="packing-item-category">
                                     {packingItem.category}
                                 </span>
+
+                                <button type="button" onClick={() => handleDeleteItem(packingItem.id)}>
+                                    Delete
+                                </button>
 
                             </li>
                         ))}
