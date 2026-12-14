@@ -5,16 +5,28 @@ import ErrorPage from "./ErrorPage.jsx";
 import Header from "../layout/Header.jsx";
 
 const TripDetailsPage = () => {
-    const { allTrips, isLoading, tripsError, fetchTrips } = useContext(DataContext);
+    const { allTrips, isLoading, tripsError, fetchTrips,
+            allPackingLists, allPackingItems, packingListsLoading, packingItemsLoading,
+            packingListsError, packingItemsError, allTripPackingItems, tripPackingItemsError,
+            tripPackingItemsLoading, fetchTripPackingItems} = useContext(DataContext);
     const navigate = useNavigate();
     const [tripName, setTripName] = useState('');
     const [status, setStatus] = useState('');
     const [startDate, setstartDate] = useState('');
     const [endDate, setendDate] = useState('');
     const [updateError, setUpdateError] = useState('');
+    const [selectedPackingListId, setSelectedPackingListId] = useState('');
+    const [copyError, setCopyError] = useState('');
+    const [packingUpdateError, setPackingUpdateError] = useState('');
+    const [packingDeleteError, setPackingDeleteError] = useState('');
+
     const { id } = useParams();
     const trip = allTrips.find(
         (trip) => trip.id === Number(id)
+    );
+
+    const selectedTripPackingItems = allTripPackingItems.filter(
+        (packingItem) => packingItem.trip.id === Number(id)
     );
 
     useEffect(() => {
@@ -157,6 +169,29 @@ const TripDetailsPage = () => {
                         Save Changes
                     </button>
                 </form>
+
+                {trip.status.toLowerCase() === "upcoming" && (
+                    <section className="trip-packing-container">
+                        <h2>Trip Packing Checklist</h2>
+                        {tripPackingItemsError && (
+                            <p>{tripPackingItemsError}</p>
+                        )}
+
+                        <ul className="my-packing-list-ul">
+                            {selectedTripPackingItems.map((packingItem) => (
+                                <li key={packingItem.id}>
+                                    <span className="packing-item-name">
+                                        {packingItem.name}
+                                    </span>
+
+                                    <span className="packing-item-category">
+                                        {packingItem.category}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
             </main>
         </>
     );
