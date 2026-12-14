@@ -100,7 +100,7 @@ function PackingListDetailsPage() {
                 <h1>{selectedPackingList.name}</h1>
 
                 {/* Add Packing Item */}
-                <div className="add-item-container">
+                <form className="add-item-container" onSubmit={{handleAddItem}}>
                     <h2 className="add-item-header">Add an Item</h2>
 
                     <input
@@ -129,11 +129,14 @@ function PackingListDetailsPage() {
                     <button
                         id="add-item-btn"
                         className="submit-btn"
-                        disabled
+                        type="submit"
                     >
                         Add Item
                     </button>
-                </div>
+                    {addItemError && (
+                        <p>{addItemError}</p>
+                    )}
+                </form>
 
                 {/* Packing Items */}
                 <div className="my-packing-list-container">
