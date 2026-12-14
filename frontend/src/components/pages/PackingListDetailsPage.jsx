@@ -122,7 +122,7 @@ function PackingListDetailsPage() {
                 <h1>{selectedPackingList.name}</h1>
 
                 {/* Add Packing Item */}
-                <form className="add-item-container" onSubmit={{handleAddItem}}>
+                <form className="add-item-container" onSubmit={handleAddItem}>
                     <h2 className="add-item-header">Add an Item</h2>
 
                     <input
