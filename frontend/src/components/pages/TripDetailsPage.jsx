@@ -29,6 +29,10 @@ const TripDetailsPage = () => {
         (packingItem) => packingItem.trip.id === Number(id)
     );
 
+    const selectedPackingItems = allPackingItems.filter(
+        (packingItem) => packingItem.packingList.id === Number(selectedPackingListId)
+    );
+
     useEffect(() => {
         if (trip) {
             setTripName(trip.tripName);
@@ -174,7 +178,7 @@ const TripDetailsPage = () => {
                     <section className="trip-packing-container">
                         <h2>Trip Packing Checklist</h2>
 
-                        <select value={selectedPackingListId} onChange={(e) => seetSelectedPackingListId(e.target.value)}>
+                        <select value={selectedPackingListId} onChange={(e) => setSelectedPackingListId(e.target.value)}>
                             <option value="">Select a packing List</option>
 
                             {allPackingLists.map((packingList) => (
@@ -183,6 +187,10 @@ const TripDetailsPage = () => {
                                 </option>
                             ))}
                         </select>
+
+                        {selectedPackingListId && (
+                            <p>{selectedPackingItems.length} items in this packing list</p>
+                        )}
 
                         {tripPackingItemsError && (
                             <p>{tripPackingItemsError}</p>
