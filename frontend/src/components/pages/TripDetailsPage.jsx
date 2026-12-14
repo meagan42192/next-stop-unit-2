@@ -103,6 +103,47 @@ const TripDetailsPage = () => {
         }
     };
 
+    const handleCopyPackingList = async () => {
+        setCopyError('');
+
+        if (selectedPackingItems.length === 0) {
+            setCopyError('Please select a packing list with items.');
+            return;
+        }
+
+        try {
+            for (let i = 0; i < selectedPackingItems.length; i++) {
+
+                const newItem = {
+                    name: selectedPackingItems[i].name,
+                    category: selectedPackingItems[i].category,
+                    packed: false,
+                    tripId: trip.id
+                };
+
+                const response = await fetch(
+                    'http://localhost:8080/api/trippackingitems/add',
+                    {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(newItem)
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(`ERROR - Status ${response.status}`);
+                }
+            }
+
+            await fetchTripPackingItems();
+            setSelectedPackingListId('');
+
+        } catch (error) {
+            setCopyError(error.message);
+            await fetchTripPackingItems();
+        }
+    };
+
     return (
         <>
             <Header />
@@ -190,6 +231,14 @@ const TripDetailsPage = () => {
 
                         {selectedPackingListId && (
                             <p>{selectedPackingItems.length} items in this packing list</p>
+                        )}
+
+                        <button type="button" className="submit-button" onClick={handleCopyPackingList}>
+                            Copy to Trip
+                        </button>
+
+                        {copyError && (
+                            <p>{copyError}</p>
                         )}
 
                         {tripPackingItemsError && (
