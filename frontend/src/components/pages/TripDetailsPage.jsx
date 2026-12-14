@@ -174,6 +174,23 @@ const TripDetailsPage = () => {
             }
         };
 
+    const handleDeletePackingItem = async (id) => {
+        setPackingDeleteError('');
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/trippackingitems/delete/${id}`,
+                {method: 'DELETE'}
+            );
+            if (!response.ok) {
+                throw new Error(`ERROR-Status ${response.status}`);
+            } else {
+                await fetchTripPackingItems();
+            }
+        } catch (error) {
+            setPackingDeleteError(error.message);
+        }
+    };
+
     return (
         <>
             <Header />
@@ -275,6 +292,10 @@ const TripDetailsPage = () => {
                             <p>{packingUpdateError}</p>
                         )}
 
+                        {packingDeleteError && (
+                            <p>{packingDeleteError}</p>
+                        )}
+
                         {tripPackingItemsError && (
                             <p>{tripPackingItemsError}</p>
                         )}
@@ -293,6 +314,9 @@ const TripDetailsPage = () => {
                                     <span className="packing-item-category">
                                         {packingItem.category}
                                     </span>
+                                    <button type="button" onClick={() => handleDeletePackingItem(packingItem.id)}>
+                                        Delete
+                                    </button>
                                 </li>
                             ))}
                         </ul>
