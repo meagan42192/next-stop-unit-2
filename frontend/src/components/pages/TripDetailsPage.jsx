@@ -144,6 +144,36 @@ const TripDetailsPage = () => {
         }
     };
 
+    const handlePackedItem = async (packingItem) => {
+        setPackingUpdateError('');
+
+            const updatedItem = {
+                name: packingItem.name,
+                category: packingItem.category,
+                packed: !packingItem.packed,
+                tripId: trip.id
+            };
+
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/api/trippackingitems/update/${packingItem.id}`,
+                    {
+                        method: 'PUT',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(updatedItem)
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(`ERROR - Status ${response.status}`);
+                } else {
+                    await fetchTripPackingItems();
+                }
+            } catch (error) {
+                setPackingUpdateError(error.message);
+            }
+        };
+
     return (
         <>
             <Header />
@@ -241,6 +271,10 @@ const TripDetailsPage = () => {
                             <p>{copyError}</p>
                         )}
 
+                        {packingUpdateError && (
+                            <p>{packingUpdateError}</p>
+                        )}
+
                         {tripPackingItemsError && (
                             <p>{tripPackingItemsError}</p>
                         )}
@@ -251,7 +285,7 @@ const TripDetailsPage = () => {
                                     <label className={"packing-item-name"}>
                                         <input type="checkbox"
                                                checked={packingItem.packed}
-                                               readOnly
+                                               onChange={() => handlePackedItem(packingItem)}
                                                />
                                         {packingItem.name}
                                     </label>
