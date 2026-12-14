@@ -248,9 +248,13 @@ const TripDetailsPage = () => {
                         <ul className="my-packing-list-ul">
                             {selectedTripPackingItems.map((packingItem) => (
                                 <li key={packingItem.id}>
-                                    <span className="packing-item-name">
+                                    <label className={"packing-item-name"}>
+                                        <input type="checkbox"
+                                               checked={packingItem.packed}
+                                               readOnly
+                                               />
                                         {packingItem.name}
-                                    </span>
+                                    </label>
 
                                     <span className="packing-item-category">
                                         {packingItem.category}
