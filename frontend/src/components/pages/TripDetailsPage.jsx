@@ -196,7 +196,7 @@ const TripDetailsPage = () => {
             <Header />
 
             <main className="trip-details-page">
-                <Link to="/trips">Back to My Trips</Link>
+                <Link className="back-link" to="/trips">Back to My Trips</Link>
 
                 <h1>{trip.tripName}</h1>
 
@@ -263,7 +263,7 @@ const TripDetailsPage = () => {
                 </form>
 
                 {trip.status.toLowerCase() === "upcoming" && (
-                    <section className="trip-packing-container">
+                    <section className="trip-packing-checklist">
                         <h2>Trip Packing Checklist</h2>
 
                         <select value={selectedPackingListId} onChange={(e) => setSelectedPackingListId(e.target.value)}>
@@ -280,7 +280,7 @@ const TripDetailsPage = () => {
                             <p>{selectedPackingItems.length} items in this packing list</p>
                         )}
 
-                        <button type="button" className="submit-button" onClick={handleCopyPackingList}>
+                        <button type="button" className="action-btn" onClick={handleCopyPackingList}>
                             Copy to Trip
                         </button>
 
@@ -304,7 +304,8 @@ const TripDetailsPage = () => {
                             {selectedTripPackingItems.map((packingItem) => (
                                 <li key={packingItem.id}>
                                     <label className={"packing-item-name"}>
-                                        <input type="checkbox"
+                                        <input className="checkbox-input"
+                                            type="checkbox"
                                                checked={packingItem.packed}
                                                onChange={() => handlePackedItem(packingItem)}
                                                />
@@ -314,7 +315,7 @@ const TripDetailsPage = () => {
                                     <span className="packing-item-category">
                                         {packingItem.category}
                                     </span>
-                                    <button type="button" onClick={() => handleDeletePackingItem(packingItem.id)}>
+                                    <button className="action-btn delete-btn" type="button" onClick={() => handleDeletePackingItem(packingItem.id)}>
                                         Delete
                                     </button>
                                 </li>

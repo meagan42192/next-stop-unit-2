@@ -125,7 +125,7 @@ function PackingList() {
                 </button>
 
                 {addPackingListError && (
-                    <p>{addPackingListError}</p>
+                    <p className="error-message">{addPackingListError}</p>
                 )}
             </form>
 
@@ -150,11 +150,14 @@ function PackingList() {
                                         value={updatedListName}
                                         onChange={(e) => setUpdatedListName(e.target.value)}/>
 
-                                    <button type="submit">
+                                    <button
+                                        className="action-btn"
+                                        type="submit">
                                         Save
                                     </button>
 
                                     <button
+                                        className="action-btn cancel-btn"
                                         type="button"
                                         onClick={handleCancelEdit}
                                     >
@@ -162,18 +165,21 @@ function PackingList() {
                                     </button>
 
                                     {updateListError && (
-                                        <p>{updateListError}</p>
+                                        <p className="error-message">{updateListError}</p>
                                     )}
                                 </form>
                             ) : (
                                 <>
                                     {packingList.name}
 
-                                        <Link to={`/list/${packingList.id}`}>
-                                            View List
+                                        <Link
+                                            className="action-btn"
+                                            to={`/list/${packingList.id}`}>
+                                            View/Edit List
                                         </Link>
 
                                     <button
+                                        className="action-btn"
                                         type="button"
                                         onClick={() => handleEditPackingList(packingList)}
                                         >

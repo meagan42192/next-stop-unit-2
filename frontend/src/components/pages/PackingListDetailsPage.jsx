@@ -117,7 +117,11 @@ function PackingListDetailsPage() {
 
             <main className="packing-list-container">
 
-                <Link to="/list">Back to Packing Lists</Link>
+                <Link
+                    className="back-link"
+                    to="/list">
+                    Back to Packing Lists
+                </Link>
 
                 <h1>{selectedPackingList.name}</h1>
 
@@ -156,7 +160,7 @@ function PackingListDetailsPage() {
                         Add Item
                     </button>
                     {addItemError && (
-                        <p>{addItemError}</p>
+                        <p className="error-message">{addItemError}</p>
                     )}
                 </form>
 
@@ -184,7 +188,7 @@ function PackingListDetailsPage() {
                                     {packingItem.category}
                                 </span>
 
-                                <button type="button" onClick={() => handleDeleteItem(packingItem.id)}>
+                                <button className="action-btn delete-btn" type="button" onClick={() => handleDeleteItem(packingItem.id)}>
                                     Delete
                                 </button>
 
