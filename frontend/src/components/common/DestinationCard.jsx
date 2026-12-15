@@ -1,9 +1,3 @@
-import Card from './Card';
-import destinationData from '../../data/destinationData';
-import destinationDetails from "../../data/destinationData";
-import { useNavigate } from "react-router-dom";
-
-
 const DestinationCard = ({ destination }) => {
     return (
         <div className="destination-card-content">

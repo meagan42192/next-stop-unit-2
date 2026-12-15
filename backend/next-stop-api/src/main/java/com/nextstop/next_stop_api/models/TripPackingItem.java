@@ -18,6 +18,10 @@ public class TripPackingItem {
     @JoinColumn(name = "trip_id")
     private Trip trip;
 
+    public TripPackingItem(){
+
+    }
+
     public TripPackingItem(String name, String category, boolean packed, Trip trip){
         this.name = name;
         this.category = category;

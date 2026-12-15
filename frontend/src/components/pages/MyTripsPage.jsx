@@ -8,7 +8,7 @@ const MyTripsPage = () => {
 
     const [activeTab, setActiveTab] = useState("upcoming");
     const [deleteError, setDeleteError] = useState('');
-    const { allTrips, allExcursions, isLoading, tripsError, excursionsError, fetchTrips } = useContext(DataContext);
+    const { allTrips, allExcursions, isLoading, tripsError, excursionsError, fetchTrips, fetchTripPackingItems } = useContext(DataContext);
 
 
     const upcomingTrips = allTrips.filter(
@@ -56,6 +56,7 @@ const MyTripsPage = () => {
                 throw new Error (`ERROR - Status ${response.status}`);
             } else {
                 await fetchTrips();
+                await fetchTripPackingItems();
             }
         } catch (error) {
             setDeleteError(error.message);

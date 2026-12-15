@@ -13,6 +13,9 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import com.nextstop.next_stop_api.models.TripPackingItem;
+import com.nextstop.next_stop_api.repositories.TripPackingItemRepository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -25,6 +28,9 @@ public class TripController {
 
     @Autowired
     DestinationRepository destinationRepository;
+
+    @Autowired
+    TripPackingItemRepository tripPackingItemRepository;
 
     @GetMapping("")
     public ResponseEntity<?> getAllTrips(){
@@ -106,6 +112,7 @@ public class TripController {
         }
     }
 
+    @Transactional
     @DeleteMapping(value = "/delete/{tripId}")
     public ResponseEntity<?> deleteTrip(
             @PathVariable Long tripId)
@@ -117,6 +124,15 @@ public class TripController {
             String path = "/api/trips/delete/" + tripId;
             throw new NoResourceFoundException(HttpMethod.DELETE, path, "Trip not found");
         } else {
+            List<TripPackingItem> allTripPackingItems =
+                    tripPackingItemRepository.findAll();
+
+            for (TripPackingItem packingItem : allTripPackingItems) {
+                if (packingItem.getTrip().getId().equals(tripId)) {
+                    tripPackingItemRepository.deleteById(packingItem.getId());
+                }
+            }
+
             tripRepository.deleteById(tripId);
 
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
